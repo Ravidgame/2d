@@ -1,0 +1,468 @@
+{
+  "version": 1,
+  "name": "Demo Rooftop — Golden Hour",
+  "width": 1280,
+  "height": 720,
+  "seamlessLoop": true,
+  "loopDuration": 24,
+  "background": [
+    0.04,
+    0.04,
+    0.07
+  ],
+  "camera": {
+    "fit": "cover",
+    "zoom": 1.05,
+    "parallaxPx": 26,
+    "driftAmount": 0.35,
+    "driftPeriodSec": 14
+  },
+  "breathing": {
+    "periodSec": 4.8
+  },
+  "wind": {
+    "gustStrength": 1,
+    "gustFrequency": 0.125,
+    "gustSharpness": 3,
+    "gustDelay": 0,
+    "particlePush": 150
+  },
+  "lighting": {
+    "enabled": true,
+    "lightAngleDeg": 18,
+    "rimColor": [
+      1,
+      0.6,
+      0.3
+    ],
+    "rimIntensity": 1,
+    "rimPower": 1.6,
+    "keyIntensity": 0.3
+  },
+  "post": {
+    "bloom": {
+      "enabled": true,
+      "threshold": 0.88,
+      "intensity": 0.55,
+      "radius": 1.3
+    },
+    "vignette": 0.35,
+    "grain": 0.03
+  },
+  "maps": {
+    "normal": "maps/normal_map.png"
+  },
+  "particles": [
+    {
+      "id": "dust_back",
+      "type": "dust",
+      "count": 70,
+      "zIndex": 2.5,
+      "color": [
+        1,
+        0.82,
+        0.5
+      ],
+      "opacity": 0.55,
+      "size": [
+        3,
+        9
+      ],
+      "speed": 10,
+      "directionDeg": 72,
+      "life": 12,
+      "blend": "additive",
+      "softness": 1,
+      "windInfluence": 1,
+      "wobble": 12,
+      "wobbleFreq": 0.2,
+      "twinkle": 0.25,
+      "depth": 0.1,
+      "stretch": 1
+    },
+    {
+      "id": "dust_front",
+      "type": "dust",
+      "count": 34,
+      "zIndex": 100,
+      "color": [
+        1,
+        0.86,
+        0.58
+      ],
+      "opacity": 0.42,
+      "size": [
+        7,
+        18
+      ],
+      "speed": 16,
+      "directionDeg": 66,
+      "life": 12,
+      "blend": "additive",
+      "softness": 1.4,
+      "windInfluence": 1.6,
+      "wobble": 22,
+      "wobbleFreq": 0.15,
+      "twinkle": 0.2,
+      "depth": 0.9,
+      "stretch": 1
+    }
+  ],
+  "layers": [
+    {
+      "id": "sky",
+      "name": "Sky Sunset",
+      "src": "01_sky_sunset.png",
+      "behaviors": [
+        {
+          "type": "parallax",
+          "depth": -0.5,
+          "strength": 1
+        },
+        {
+          "type": "glow_pulse",
+          "intensity": 0.05,
+          "frequency": 0.0833,
+          "phaseOffset": 0
+        }
+      ]
+    },
+    {
+      "id": "clouds",
+      "name": "Clouds Far",
+      "src": "02_clouds_far.png",
+      "behaviors": [
+        {
+          "type": "parallax",
+          "depth": -0.38,
+          "strength": 1
+        },
+        {
+          "type": "uv_scroll",
+          "speedX": 0.04,
+          "speedY": 0,
+          "tileMode": "repeat",
+          "feather": 0.12,
+          "featherAxis": "y"
+        },
+        {
+          "type": "shimmer_wave",
+          "amplitude": 0.0018,
+          "frequency": 0.0833,
+          "density": 5
+        }
+      ]
+    },
+    {
+      "id": "city",
+      "name": "City Silhouette",
+      "src": "03_city_silhouette.png",
+      "behaviors": [
+        {
+          "type": "parallax",
+          "depth": -0.2,
+          "strength": 1
+        },
+        {
+          "type": "glow_pulse",
+          "intensity": 0.1,
+          "frequency": 0.0833,
+          "phaseOffset": 1.2
+        }
+      ]
+    },
+    {
+      "id": "hair_back",
+      "name": "Hair Back",
+      "src": "04_hair_back.png",
+      "parentId": "face",
+      "lit": true,
+      "behaviors": [
+        {
+          "type": "wind_sway",
+          "falloff": "quadratic",
+          "directionDeg": 0,
+          "stiffness": 46,
+          "damping": 3.4,
+          "waveLength": 0.9,
+          "gustFrequency": 0.125,
+          "gustSharpness": 3,
+          "strength": 20,
+          "frequency": 0.21,
+          "phaseOffset": 0.6,
+          "gustStrength": 2.6,
+          "gustDelay": 0.35,
+          "pinStart": [
+            0.4,
+            0.37
+          ],
+          "pinEnd": [
+            0.6,
+            0.37
+          ]
+        }
+      ]
+    },
+    {
+      "id": "torso",
+      "name": "Torso Coat",
+      "src": "05_torso_coat.png",
+      "lit": true,
+      "behaviors": [
+        {
+          "type": "parallax",
+          "depth": 0.08,
+          "strength": 1
+        },
+        {
+          "type": "breathing",
+          "amplitudePx": 3.5,
+          "scaleAmount": 0.008,
+          "pivot": [
+            0.47,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scarf",
+      "name": "Scarf Tail",
+      "src": "06_scarf_tail.png",
+      "parentId": "torso",
+      "lit": true,
+      "behaviors": [
+        {
+          "type": "wind_sway",
+          "falloff": "quadratic",
+          "directionDeg": 8,
+          "stiffness": 36,
+          "damping": 2.6,
+          "waveLength": 0.7,
+          "gustFrequency": 0.125,
+          "gustSharpness": 3,
+          "strength": 52,
+          "frequency": 0.3,
+          "phaseOffset": 2.4,
+          "gustStrength": 3.2,
+          "gustDelay": 0.7,
+          "pinStart": [
+            0.485,
+            0.665
+          ],
+          "pinEnd": [
+            0.525,
+            0.7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "face",
+      "name": "Face Base",
+      "src": "07_face_base.png",
+      "parentId": "torso",
+      "lit": true,
+      "behaviors": [
+        {
+          "type": "head_micro_tilt",
+          "maxAngleDeg": 1.6,
+          "phaseLagSec": 0.45,
+          "pivot": [
+            0.4688,
+            0.62
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sclera",
+      "name": "Eye Sclera",
+      "src": "08_eye_sclera.png",
+      "parentId": "face",
+      "behaviors": [
+        {
+          "type": "eye_rig",
+          "role": "sclera",
+          "blink": true,
+          "blinkAmount": 1,
+          "lidCloseY": 0.4625,
+          "blinkIntervalMin": 2.6,
+          "blinkIntervalMax": 5.2,
+          "doubleBlinkChance": 0.22,
+          "gazeRadius": [
+            5.5,
+            3.5
+          ],
+          "gazeFollow": 1,
+          "saccade": 0.5,
+          "jiggle": 0
+        }
+      ]
+    },
+    {
+      "id": "iris",
+      "name": "Eye Iris",
+      "src": "09_eye_iris.png",
+      "parentId": "face",
+      "behaviors": [
+        {
+          "type": "eye_rig",
+          "role": "iris",
+          "blink": true,
+          "blinkAmount": 1,
+          "lidCloseY": 0.4625,
+          "blinkIntervalMin": 2.6,
+          "blinkIntervalMax": 5.2,
+          "doubleBlinkChance": 0.22,
+          "gazeRadius": [
+            5.5,
+            3.5
+          ],
+          "gazeFollow": 1,
+          "saccade": 0.5,
+          "jiggle": 0,
+          "clipMaskLayerId": "sclera"
+        },
+        {
+          "type": "glow_pulse",
+          "intensity": 0.22,
+          "frequency": 0.1667,
+          "phaseOffset": 0,
+          "color": [
+            1,
+            0.7,
+            0.2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "highlight",
+      "name": "Eye Highlight",
+      "src": "10_eye_highlight.png",
+      "parentId": "face",
+      "behaviors": [
+        {
+          "type": "eye_rig",
+          "role": "highlight",
+          "blink": true,
+          "blinkAmount": 1,
+          "lidCloseY": 0.4625,
+          "blinkIntervalMin": 2.6,
+          "blinkIntervalMax": 5.2,
+          "doubleBlinkChance": 0.22,
+          "gazeRadius": [
+            3.2,
+            2.2
+          ],
+          "gazeFollow": 1,
+          "saccade": 0.5,
+          "jiggle": 0.6,
+          "clipMaskLayerId": "sclera"
+        }
+      ]
+    },
+    {
+      "id": "lash",
+      "name": "Eye Lash Upper",
+      "src": "11_eye_lash_upper.png",
+      "parentId": "face",
+      "behaviors": [
+        {
+          "type": "eye_rig",
+          "role": "lid",
+          "blink": true,
+          "blinkAmount": 0.8,
+          "lidCloseY": 0.4625,
+          "blinkIntervalMin": 2.6,
+          "blinkIntervalMax": 5.2,
+          "doubleBlinkChance": 0.22,
+          "gazeRadius": [
+            0,
+            0
+          ],
+          "gazeFollow": 1,
+          "saccade": 0.5,
+          "jiggle": 0
+        }
+      ]
+    },
+    {
+      "id": "bangs_left",
+      "name": "Hair Bangs Left",
+      "src": "12_hair_bangs_left.png",
+      "parentId": "face",
+      "lit": true,
+      "behaviors": [
+        {
+          "type": "wind_sway",
+          "falloff": "quadratic",
+          "directionDeg": 0,
+          "stiffness": 46,
+          "damping": 3.4,
+          "waveLength": 0.9,
+          "gustFrequency": 0.125,
+          "gustSharpness": 3,
+          "strength": 8,
+          "frequency": 0.31,
+          "phaseOffset": 1.9,
+          "gustStrength": 2.2,
+          "gustDelay": 0,
+          "pinStart": [
+            0.4,
+            0.27
+          ],
+          "pinEnd": [
+            0.48,
+            0.27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bangs_right",
+      "name": "Hair Bangs Right",
+      "src": "13_hair_bangs_right.png",
+      "parentId": "face",
+      "lit": true,
+      "behaviors": [
+        {
+          "type": "wind_sway",
+          "falloff": "quadratic",
+          "directionDeg": 0,
+          "stiffness": 46,
+          "damping": 3.4,
+          "waveLength": 0.9,
+          "gustFrequency": 0.125,
+          "gustSharpness": 3,
+          "strength": 9,
+          "frequency": 0.27,
+          "phaseOffset": 3.4,
+          "gustStrength": 2.4,
+          "gustDelay": 0.18,
+          "pinStart": [
+            0.46,
+            0.27
+          ],
+          "pinEnd": [
+            0.55,
+            0.27
+          ]
+        }
+      ]
+    },
+    {
+      "id": "railing",
+      "name": "Railing Foreground",
+      "src": "14_railing_fg.png",
+      "behaviors": [
+        {
+          "type": "parallax",
+          "depth": 0.9,
+          "strength": 1
+        }
+      ]
+    }
+  ]
+}
